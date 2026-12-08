@@ -17,7 +17,7 @@
 Клонуйте репозиторій та перейдіть у директорію проєкту:
 
 ```sh
-git clone [https://github.com/qu4431/expenseapi.git](https://github.com/qu4431/expenseapi_l4.git)
+git clone https://github.com/qu4431/expenseapi_l4.git
 cd expenseapi_l4
 ```
 

@@ -30,14 +30,19 @@ public class GlobalExceptionHandler {
     public ResponseEntity<?> handleMalformedJson(HttpMessageNotReadableException ex) {
         return ResponseEntity.badRequest().body(Map.of(
                 "error", "invalid_request",
-                "message", "Malformed JSON or invalid field type"
+                "message", "Malformed JSON or invalid field type" + ex
         ));
     }
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<?> handleStatusException(ResponseStatusException ex) {
         HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
-        String errorCode = status == HttpStatus.NOT_FOUND ? "not_found" : "invalid_request";
+        String errorCode = switch (status) {
+            case UNAUTHORIZED -> "unauthorized";
+            case FORBIDDEN -> "forbidden";
+            case NOT_FOUND -> "not_found";
+            default -> "invalid_request";
+        };
         return ResponseEntity.status(status).body(Map.of(
                 "error", errorCode,
                 "message", ex.getReason() != null ? ex.getReason() : status.getReasonPhrase()

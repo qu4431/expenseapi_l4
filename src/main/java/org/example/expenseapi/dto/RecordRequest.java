@@ -7,7 +7,6 @@ import java.math.BigDecimal;
 import java.time.Instant;
 
 public record RecordRequest(
-        @NotNull(message = "user_id is required")
         Long userId,
 
         @NotNull(message = "category_id is required")
